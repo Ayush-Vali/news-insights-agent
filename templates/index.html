@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>News Search + AI Insights</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="eyebrow"><span class="pulse"></span> AI-POWERED NEWS BRIEFING</div>
+      <h1>News Search <span>+</span><br>AI Insights</h1>
+      <p class="intro">Find recent coverage, then let AI summarize and rank articles by relevance to your topic.</p>
+    </header>
+
+    <section class="search-panel">
+      <label for="query">What topic do you want to search?</label>
+      <div class="search-row">
+        <input id="query" type="text" value="latest AI news" maxlength="300"
+               placeholder="e.g. latest AI news" autocomplete="off">
+        <button id="searchButton" type="button">
+          <span>Search and Analyze</span><span aria-hidden="true">↗</span>
+        </button>
+      </div>
+      <p class="hint">Searches recent news from the past week.</p>
+    </section>
+
+    <section id="status" class="status" aria-live="polite" hidden></section>
+    <section id="results" class="results" aria-live="polite"></section>
+
+    <footer>News Search + AI Insights <span>·</span> Powered by LangGraph</footer>
+  </main>
+  <script src="/static/script.js"></script>
+</body>
+</html>
