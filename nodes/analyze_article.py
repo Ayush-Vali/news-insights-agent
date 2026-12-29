@@ -9,10 +9,6 @@ from langgraph.types import Command
 from models import LLMArticleInsight
 
 
-
-
-
-
 load_dotenv()
 
 model = ChatGroq(
