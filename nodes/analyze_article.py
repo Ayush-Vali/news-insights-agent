@@ -75,14 +75,20 @@ async def final_json(state):
         if not good_articles:
             return {"error": "All articles failed to fetch or contained no readable text."}
 
-        insights = await asyncio.gather(
+        results = await asyncio.gather(
             *(analyze_article(article, state) for article in good_articles),
     return_exceptions=True,
         )
-        insights.sort(key=lambda item: item["urgency_score"], reverse=True)
+        insights = [r for r in results if not isinstance(r, Exception)]
+        failures = [r for r in results if isinstance(r, Exception)]
 
-        return {"insights": insights}
+        # Systemic failure: everything died 
+        if not insights:
+            return Command(update={"error": f"Article analysis failed: {failures[0]}"}, goto="error")
 
+        # Partial failure: return what worked
+        return {"insights": sorted(insights, key=lambda i: i["urgency_score"], reverse=True)}
+    
     # except Exception as exc:
     #     return {"error": str(exc)}
     except Exception as e:
