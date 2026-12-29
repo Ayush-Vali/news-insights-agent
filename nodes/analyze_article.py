@@ -15,21 +15,14 @@ from models import LLMArticleInsight
 
 load_dotenv()
 
-# model = ChatGroq(
-#     model="openai/gpt-oss-120b",
-#     temperature=0.2,
-# )
-
-from langchain_openai import ChatOpenAI
-import os
-
-model = ChatOpenAI(
-    model="nvidia/nemotron-3-ultra-550b-a55b:free",
-    openai_api_key=os.getenv("OPENROUTER_API_KEY"),
-    base_url="https://openrouter.ai/api/v1",
-    temperature=0.7,
-    max_tokens=500
+model = ChatGroq(
+    model="openai/gpt-oss-120b",
+    temperature=0.2,
 )
+
+
+
+
 parser = PydanticOutputParser(pydantic_object=LLMArticleInsight)
 
 prompt = ChatPromptTemplate.from_messages(

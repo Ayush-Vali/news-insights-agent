@@ -19,7 +19,5 @@ def tavily_node(state):
 
         return {"tavily_results": results, "urls": urls}
 
-    # except Exception as exc:
-    #     return {"error": f"Tavily search failed: {exc}"}
     except Exception as e:
         return Command(update={"error": str(e)}, goto="error" )
